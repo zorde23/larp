@@ -8,6 +8,8 @@
         "achievements.about": "Identyfikatory i procenty zgłoszone przez grę, zapisane w achievements.txt obok settings.ini. Tylko do odczytu: gra nie podaje tu nazw.",
         "achievements.hints": "Góra/Dół wybór   Lewo/Prawo strona   B/Esc zamknij   F10 ukryj",
         "achievements.none": "Brak zapisanych postępów. Gra zgłasza je podczas rozgrywki i pojawiają się tutaj.",
+        "achievements.notice.many": "Odblokowane osiągnięcia: {0}",
+        "achievements.notice.one": "Osiągnięcie odblokowane",
         "achievements.row": "Osiągnięcie {0}",
         "achievements.summary": "Odblokowane: {0}, w toku: {1}",
         "achievements.unlocked": "Odblokowane",

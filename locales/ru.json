@@ -6,6 +6,8 @@
     "achievements.about": "Номера и проценты, которые сообщила игра, хранятся в achievements.txt рядом с settings.ini. Только просмотр: игра не передаёт здесь названий.",
     "achievements.hints": "Вверх/Вниз выбор  Влево/Вправо стр.  B/Esc закр.  F10 скрыть",
     "achievements.none": "Прогресс пока не записан. Игра сообщает его во время игры, и он появится здесь.",
+    "achievements.notice.many": "Получено достижений: {0}",
+    "achievements.notice.one": "Достижение получено",
     "achievements.row": "Достижение {0}",
     "achievements.summary": "Получено: {0}, в процессе: {1}",
     "achievements.unlocked": "Получено",

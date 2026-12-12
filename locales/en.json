@@ -9,6 +9,8 @@
         "achievements.about": "The ids and percentages the game reported, kept in achievements.txt beside settings.ini. Read only: the game gives no names here.",
         "achievements.hints": "Up/Down move   Left/Right page   B/Esc close   F10 hide",
         "achievements.none": "No progress recorded yet. The game reports it as you play, and it shows here.",
+        "achievements.notice.many": "{0} achievements unlocked",
+        "achievements.notice.one": "Achievement unlocked",
         "achievements.row": "Achievement {0}",
         "achievements.summary": "{0} unlocked, {1} in progress",
         "achievements.unlocked": "Unlocked",

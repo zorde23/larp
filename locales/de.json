@@ -12,6 +12,8 @@
         "achievements.about": "Die IDs und Prozente, die das Spiel gemeldet hat, gespeichert in achievements.txt neben settings.ini. Nur lesen: das Spiel liefert hier keine Namen.",
         "achievements.hints": "Hoch/Runter bewegen   Links/Rechts Seite   B/Esc schließen   F10 aus",
         "achievements.none": "Noch kein Fortschritt gespeichert. Das Spiel meldet ihn beim Spielen, dann erscheint er hier.",
+        "achievements.notice.many": "{0} Erfolge freigeschaltet",
+        "achievements.notice.one": "Erfolg freigeschaltet",
         "achievements.row": "Erfolg {0}",
         "achievements.summary": "{0} freigeschaltet, {1} begonnen",
         "achievements.unlocked": "Freigeschaltet",

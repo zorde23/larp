@@ -12,6 +12,8 @@
         "achievements.about": "Les identifiants et pourcentages transmis par le jeu, gardés dans achievements.txt à côté de settings.ini. Lecture seule : le jeu ne donne pas de noms ici.",
         "achievements.hints": "Haut/Bas déplacer   Gauche/Droite page   B/Échap fermer   F10 masquer",
         "achievements.none": "Aucune progression enregistrée pour l'instant. Le jeu la transmet pendant que vous jouez, et elle s'affiche ici.",
+        "achievements.notice.many": "{0} succès débloqués",
+        "achievements.notice.one": "Succès débloqué",
         "achievements.row": "Succès {0}",
         "achievements.summary": "{0} débloqués, {1} en cours",
         "achievements.unlocked": "Débloqué",

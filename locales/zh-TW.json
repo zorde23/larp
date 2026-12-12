@@ -11,6 +11,8 @@
         "achievements.about": "遊戲回報的編號與百分比，儲存在 settings.ini 旁的 achievements.txt 中。唯讀：遊戲在此不提供名稱。",
         "achievements.hints": "上/下移動   左/右翻頁   B/Esc 關閉   F10 隱藏",
         "achievements.none": "尚未記錄任何進度。遊戲會在你遊玩時回報進度，並顯示在這裡。",
+        "achievements.notice.many": "已解鎖 {0} 個成就",
+        "achievements.notice.one": "成就已解鎖",
         "achievements.row": "成就 {0}",
         "achievements.summary": "已解鎖 {0} 個，進行中 {1} 個",
         "achievements.unlocked": "已解鎖",

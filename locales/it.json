@@ -9,6 +9,8 @@
         "achievements.about": "Gli ID e le percentuali comunicati dal gioco, salvati in achievements.txt accanto a settings.ini. Sola lettura: il gioco qui non fornisce nomi.",
         "achievements.hints": "Su/Giù spostati   Sinistra/Destra pagina   B/Esc chiudi   F10 nascondi",
         "achievements.none": "Nessun progresso registrato finora. Il gioco lo comunica mentre giochi e compare qui.",
+        "achievements.notice.many": "{0} obiettivi sbloccati",
+        "achievements.notice.one": "Obiettivo sbloccato",
         "achievements.row": "Obiettivo {0}",
         "achievements.summary": "{0} sbloccati, {1} in corso",
         "achievements.unlocked": "Sbloccato",

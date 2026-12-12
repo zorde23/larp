@@ -8,6 +8,8 @@
     "achievements.about": "شناسه‌ها و درصدهایی که بازی گزارش کرده، در achievements.txt کنار settings.ini نگه داشته می‌شوند. فقط خواندنی: بازی اینجا نامی نمی‌دهد.",
     "achievements.hints": "بالا/پایین: حرکت   چپ/راست: صفحه   B/Esc: بستن   F10: پنهان‌کردن",
     "achievements.none": "هنوز پیشرفتی ثبت نشده است. بازی هنگام بازی کردن آن را گزارش می‌کند و اینجا نشان داده می‌شود.",
+    "achievements.notice.many": "{0} دستاورد باز شد",
+    "achievements.notice.one": "دستاورد باز شد",
     "achievements.row": "دستاورد {0}",
     "achievements.summary": "{0} باز شده، {1} در حال انجام",
     "achievements.unlocked": "باز شده",

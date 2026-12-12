@@ -19,7 +19,12 @@
 //! percentage goes up, which is a few times per session.
 //!
 //! The F10 menu lists what is kept, read only ([`recorded`]): the same ids
-//! and percentages, nothing more.
+//! and percentages, nothing more. An id that reaches 100 % during the
+//! session gets a notice in a corner and a chime ([`notice`]); one already
+//! at 100 % in the file, as the title reports again on each save load, gets
+//! none.
+
+mod notice;
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -542,6 +547,7 @@ pub(crate) fn noted_update(body: &[u8]) {
     for (id, percent) in raised {
         if percent == 100 && !frozen {
             tracing::info!(id, "achievement unlocked");
+            notice::unlocked(id);
         } else {
             tracing::debug!(id, percent, "achievement progress");
         }
@@ -821,5 +827,27 @@ mod tests {
         assert_eq!(state.kept, Some(Progress::new()));
         assert!(state.frozen);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn an_unlock_is_raised_once_across_updates_and_a_reload() {
+        // What noted_update notices: the ids merge raises to 100.
+        let unlocks = |kept: &mut Progress, update: &[(u32, u8)]| -> Vec<u32> {
+            merge(kept, &p(update))
+                .into_iter()
+                .filter(|&(_, pc)| pc == 100)
+                .map(|(id, _)| id)
+                .collect()
+        };
+        let mut kept = Progress::new();
+        assert!(unlocks(&mut kept, &[(5, 40)]).is_empty());
+        assert!(unlocks(&mut kept, &[(5, 75)]).is_empty());
+        assert_eq!(unlocks(&mut kept, &[(5, 100)]), vec![5]);
+        assert!(unlocks(&mut kept, &[(5, 100)]).is_empty());
+        // The next run reads the file, then the save load reports it again.
+        let (mut reloaded, _) = parse_file(&format_file(&kept)).unwrap();
+        assert!(unlocks(&mut reloaded, &[(5, 100)]).is_empty());
+        // A different id reaching 100 still counts.
+        assert_eq!(unlocks(&mut reloaded, &[(6, 100), (5, 100)]), vec![6]);
     }
 }

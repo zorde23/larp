@@ -8,6 +8,8 @@
         "achievements.about": "Os ids e as porcentagens que o jogo informou, guardados em achievements.txt ao lado de settings.ini. Só leitura: o jogo não dá nomes aqui.",
         "achievements.hints": "Cima/Baixo   Esq/Dir página   B/Esc fechar   F10 ocultar",
         "achievements.none": "Nenhum progresso gravado ainda. O jogo o informa enquanto você joga, e ele aparece aqui.",
+        "achievements.notice.many": "{0} conquistas desbloqueadas",
+        "achievements.notice.one": "Conquista desbloqueada",
         "achievements.row": "Conquista {0}",
         "achievements.summary": "{0} desbloqueadas, {1} em andamento",
         "achievements.unlocked": "Desbloqueada",

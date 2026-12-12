@@ -9,6 +9,8 @@
         "achievements.about": "Oyunun bildirdiği kimlikler ve yüzdeler, settings.ini yanındaki achievements.txt dosyasında tutulur. Salt okunur: oyun burada ad vermez.",
         "achievements.hints": "Yukarı/Aşağı gez   Sol/Sağ sayfa   B/Esc kapat   F10 gizle",
         "achievements.none": "Henüz kayıtlı ilerleme yok. Oyun siz oynarken bildirir ve burada görünür.",
+        "achievements.notice.many": "{0} başarım açıldı",
+        "achievements.notice.one": "Başarım açıldı",
         "achievements.row": "Başarım {0}",
         "achievements.summary": "{0} açıldı, {1} devam ediyor",
         "achievements.unlocked": "Açıldı",
