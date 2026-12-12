@@ -9,6 +9,12 @@
         "zh-Hans-SG"
     ],
     "messages": {
+        "achievements.about": "游戏报告的编号和百分比，保存在 settings.ini 旁的 achievements.txt 中。只读：游戏在此不提供名称。",
+        "achievements.hints": "上/下移动   左/右翻页   B/Esc 关闭   F10 隐藏",
+        "achievements.none": "尚未记录任何进度。游戏会在你游玩时报告进度，并显示在这里。",
+        "achievements.row": "成就 {0}",
+        "achievements.summary": "已解锁 {0} 个，进行中 {1} 个",
+        "achievements.unlocked": "已解锁",
         "advisor.nv_heap_fix": "[advisor] 请在管理员 PowerShell 中执行一次修复：{0}",
         "advisor.nv_heap_warn": "[advisor] NVIDIA 着色器堆仍为默认 512 MiB（可能导致 0x887A0005 设备丢失崩溃）。",
         "advisor.ram_below_rated": "[advisor] 桌面内存当前运行在 {0} MT/s（额定 {1} MT/s，BIOS 中可能未开启 XMP/EXPO）。",
@@ -177,6 +183,7 @@
         "look.start.vehicle_auto_center.label": "驾驶时镜头自动回正",
         "look.start.wheel_invert.about": "滚轮反向滚动。",
         "look.start.wheel_invert.label": "反转鼠标滚轮",
+        "look.tab.achievements": "成就",
         "look.tab.controls": "控制",
         "look.tab.display": "显示",
         "look.tab.frames": "帧",

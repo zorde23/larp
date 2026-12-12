@@ -9,6 +9,12 @@
         "de-LU"
     ],
     "messages": {
+        "achievements.about": "Die IDs und Prozente, die das Spiel gemeldet hat, gespeichert in achievements.txt neben settings.ini. Nur lesen: das Spiel liefert hier keine Namen.",
+        "achievements.hints": "Hoch/Runter bewegen   Links/Rechts Seite   B/Esc schließen   F10 aus",
+        "achievements.none": "Noch kein Fortschritt gespeichert. Das Spiel meldet ihn beim Spielen, dann erscheint er hier.",
+        "achievements.row": "Erfolg {0}",
+        "achievements.summary": "{0} freigeschaltet, {1} begonnen",
+        "achievements.unlocked": "Freigeschaltet",
         "advisor.nv_heap_fix": "[advisor] Einmalig in einer Administrator-PowerShell beheben: {0}",
         "advisor.nv_heap_warn": "[advisor] Der NVIDIA-Shader-Heap steht auf Standard 512 MiB (kann 0x887A0005 Device-Lost-Abstürze auslösen).",
         "advisor.ram_below_rated": "[advisor] Desktop-RAM läuft mit {0} MT/s (Nennwert {1} MT/s — XMP/EXPO ist im BIOS offenbar aus).",
@@ -177,6 +183,7 @@
         "look.start.vehicle_auto_center.label": "Kamera beim Fahren automatisch zentrieren",
         "look.start.wheel_invert.about": "Das Mausrad scrollt in die andere Richtung.",
         "look.start.wheel_invert.label": "Mausrad umkehren",
+        "look.tab.achievements": "Erfolge",
         "look.tab.controls": "Steuerung",
         "look.tab.display": "Anzeige",
         "look.tab.frames": "Bilder",

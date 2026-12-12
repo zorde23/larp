@@ -105,10 +105,12 @@ const ABOUT_ROWS: usize = 2;
 /// Rows of when its change takes effect.
 const EFFECT_ROWS: usize = 2;
 
-const PAGE_COUNT: usize = 3;
+const PAGE_COUNT: usize = 4;
 const TAB_PICTURE: usize = 0;
 const TAB_CONTROLS: usize = 1;
 const TAB_UNTESTED: usize = 2;
+/// The achievement progress kept on this PC (`crate::achievements`), read only.
+const TAB_ACHIEVEMENTS: usize = 3;
 
 /// Look sensitivity multiplier presets offered in `F10 -> Controls`.
 const SENS_STEPS: &[f32] = &[
@@ -618,6 +620,10 @@ fn act_on(s: &mut State, act: u32) {
         act_on_controls(s, act);
         return;
     }
+    if page == TAB_ACHIEVEMENTS {
+        act_on_achievements(s, act);
+        return;
+    }
     let list = on_page(s, page);
     let at = s.menu.cursor[page].min(list.len().saturating_sub(1));
     let Some(&o) = list.get(at) else { return };
@@ -1043,12 +1049,14 @@ pub(super) fn setting_about(def: &larp_game::settings::Setting) -> &str {
     larp_core::i18n::lookup(&key).unwrap_or(def.about)
 }
 
-/// The tabs' names, as message keys. The Controls tab shares its name with
-/// the new look's (`look.tab.controls`), which every locale translates.
-const PAGE_NAMES: [&str; 3] = [
+/// The tabs' names, as message keys. The Controls and Achievements tabs
+/// share their names with the new look's (`look.tab.*`), which every locale
+/// translates.
+const PAGE_NAMES: [&str; PAGE_COUNT] = [
     "menu.page.picture",
     "look.tab.controls",
     "menu.page.untested",
+    "look.tab.achievements",
 ];
 
 fn title_row(page: usize) -> Row {
@@ -1307,6 +1315,10 @@ fn show_classic(s: &State) {
         show_controls(s);
         return;
     }
+    if page == TAB_ACHIEVEMENTS {
+        show_achievements(s);
+        return;
+    }
     let list = on_page(s, page);
     let at = s.menu.cursor[page].min(list.len().saturating_sub(1));
     let top = s.menu.top[page];
@@ -1453,6 +1465,151 @@ fn show_classic(s: &State) {
     };
     rows.push(row(Band::Plain, vec![span(1, hints, Tone::Dim)]));
     show_rows(rows, s);
+}
+
+/// An achievement's value as both looks show it: unlocked, or how far along.
+pub(super) fn achievement_value(percent: u8) -> String {
+    if percent >= 100 {
+        larp_core::i18n::text("achievements.unlocked").to_owned()
+    } else {
+        format!("{percent} %")
+    }
+}
+
+/// The line over the achievements list: how many are unlocked and started.
+pub(super) fn achievements_summary(progress: &crate::achievements::Progress) -> String {
+    let (unlocked, started) = crate::achievements::counts(progress);
+    larp_core::i18n::format("achievements.summary", &[&unlocked, &started])
+}
+
+/// The achievements tab: up and down move along the list, left and right
+/// change tab, back closes. Nothing here changes the file.
+fn act_on_achievements(s: &mut State, act: u32) {
+    let count = crate::achievements::recorded().len();
+    let page = TAB_ACHIEVEMENTS;
+    let at = s.menu.cursor[page].min(count.saturating_sub(1));
+    s.menu.note = None;
+    s.menu.edit = None;
+    if act & UP != 0 && count > 0 {
+        s.menu.cursor[page] = (at + count - 1) % count;
+    } else if act & DOWN != 0 && count > 0 {
+        s.menu.cursor[page] = (at + 1) % count;
+    } else if act & (LEFT | PREV_PAGE) != 0 {
+        s.menu.page = (page + PAGE_COUNT - 1) % PAGE_COUNT;
+    } else if act & (RIGHT | NEXT_PAGE) != 0 {
+        s.menu.page = (page + 1) % PAGE_COUNT;
+    } else if act & BACK != 0 {
+        close(s);
+        return;
+    }
+    keep_cursor_in_view(s);
+}
+
+/// The achievements tab: each id the title reported with its percentage,
+/// the totals over it and where they are kept under it.
+fn show_achievements(s: &State) {
+    let progress = crate::achievements::recorded();
+    let list: Vec<(u32, u8)> = progress.iter().map(|(&id, &p)| (id, p)).collect();
+    let page = TAB_ACHIEVEMENTS;
+    let at = s.menu.cursor[page].min(list.len().saturating_sub(1));
+    let top = s.menu.top[page].min(at);
+    let mut rows = vec![title_row(page)];
+    let position = if list.is_empty() {
+        String::new()
+    } else {
+        format!("{}/{}", at + 1, list.len())
+    };
+    rows.push(row(
+        Band::Plain,
+        vec![
+            span(1, achievements_summary(&progress), Tone::Dim),
+            span(WHEN_AT + 6, position, Tone::Dim),
+        ],
+    ));
+    rows.push(rule());
+    for slot in 0..VISIBLE {
+        let Some(&(id, percent)) = list.get(top + slot) else {
+            rows.push(row(Band::Plain, Vec::new()));
+            continue;
+        };
+        let selected = top + slot == at;
+        let label_tone = if selected { Tone::Heading } else { Tone::Text };
+        let value_tone = if percent >= 100 {
+            Tone::Now
+        } else {
+            Tone::Value
+        };
+        rows.push(row(
+            if selected {
+                Band::Selected
+            } else {
+                Band::Plain
+            },
+            vec![
+                span(
+                    LABEL_AT,
+                    larp_core::i18n::format("achievements.row", &[&id]),
+                    label_tone,
+                ),
+                span(VALUE_AT, achievement_value(percent), value_tone),
+            ],
+        ));
+    }
+    rows.push(rule());
+    let about = larp_core::i18n::text(if list.is_empty() {
+        "achievements.none"
+    } else {
+        "achievements.about"
+    });
+    let mut about = wrap(about, (COLUMNS - 2) as usize);
+    about.resize(ABOUT_ROWS + EFFECT_ROWS + 1, String::new());
+    for line in about.into_iter().take(ABOUT_ROWS + EFFECT_ROWS + 1) {
+        rows.push(row(Band::Plain, vec![span(1, line, Tone::Text)]));
+    }
+    rows.push(rule());
+    rows.push(row(
+        Band::Plain,
+        vec![span(
+            1,
+            larp_core::i18n::text("achievements.hints"),
+            Tone::Dim,
+        )],
+    ));
+    show_rows(rows, s);
+}
+
+#[cfg(test)]
+mod achievements_tab_tests {
+    use super::*;
+
+    #[test]
+    fn a_value_is_unlocked_at_100_and_a_percentage_below() {
+        let unlocked = larp_core::i18n::text("achievements.unlocked");
+        assert_ne!(
+            unlocked, "achievements.unlocked",
+            "no message for the unlocked word"
+        );
+        assert_eq!(achievement_value(100), unlocked);
+        assert_eq!(achievement_value(0), "0 %");
+        assert_eq!(achievement_value(45), "45 %");
+        assert_eq!(achievement_value(99), "99 %");
+    }
+
+    #[test]
+    fn the_tab_messages_are_in_the_locales() {
+        for key in [
+            "achievements.row",
+            "achievements.summary",
+            "achievements.none",
+            "achievements.about",
+            "achievements.hints",
+        ] {
+            assert!(
+                larp_core::i18n::lookup(key).is_some(),
+                "{key} is in no locale"
+            );
+        }
+    }
 }
 
 #[cfg(test)]

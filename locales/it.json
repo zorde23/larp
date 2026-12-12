@@ -6,6 +6,12 @@
         "it-CH"
     ],
     "messages": {
+        "achievements.about": "Gli ID e le percentuali comunicati dal gioco, salvati in achievements.txt accanto a settings.ini. Sola lettura: il gioco qui non fornisce nomi.",
+        "achievements.hints": "Su/Giù spostati   Sinistra/Destra pagina   B/Esc chiudi   F10 nascondi",
+        "achievements.none": "Nessun progresso registrato finora. Il gioco lo comunica mentre giochi e compare qui.",
+        "achievements.row": "Obiettivo {0}",
+        "achievements.summary": "{0} sbloccati, {1} in corso",
+        "achievements.unlocked": "Sbloccato",
         "advisor.nv_heap_fix": "[advisor] Correggilo una volta da un PowerShell come amministratore: {0}",
         "advisor.nv_heap_warn": "[advisor] La memoria shader di NVIDIA è al valore predefinito di 512 MiB (può causare crash 0x887A0005 Device Lost).",
         "advisor.ram_below_rated": "[advisor] La RAM del desktop funziona a {0} MT/s (nominali {1} MT/s: XMP/EXPO sembra disattivato nel BIOS).",
@@ -174,6 +180,7 @@
         "look.start.vehicle_auto_center.label": "Centra automaticamente la telecamera in guida",
         "look.start.wheel_invert.about": "La rotellina scorre nel verso opposto.",
         "look.start.wheel_invert.label": "Inverti la rotellina del mouse",
+        "look.tab.achievements": "Obiettivi",
         "look.tab.controls": "Comandi",
         "look.tab.display": "Schermo",
         "look.tab.frames": "Frame",

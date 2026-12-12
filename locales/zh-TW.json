@@ -8,6 +8,12 @@
         "zh-CHT"
     ],
     "messages": {
+        "achievements.about": "遊戲回報的編號與百分比，儲存在 settings.ini 旁的 achievements.txt 中。唯讀：遊戲在此不提供名稱。",
+        "achievements.hints": "上/下移動   左/右翻頁   B/Esc 關閉   F10 隱藏",
+        "achievements.none": "尚未記錄任何進度。遊戲會在你遊玩時回報進度，並顯示在這裡。",
+        "achievements.row": "成就 {0}",
+        "achievements.summary": "已解鎖 {0} 個，進行中 {1} 個",
+        "achievements.unlocked": "已解鎖",
         "advisor.nv_heap_fix": "[advisor] 請在系統管理員 PowerShell 中執行一次修復：{0}",
         "advisor.nv_heap_warn": "[advisor] NVIDIA 著色器堆積仍為預設 512 MiB（可能導致 0x887A0005 裝置遺失當機）。",
         "advisor.ram_below_rated": "[advisor] 桌面記憶體目前運行於 {0} MT/s（額定 {1} MT/s，BIOS 中可能未開啟 XMP/EXPO）。",
@@ -176,6 +182,7 @@
         "look.start.vehicle_auto_center.label": "駕駛時鏡頭自動回正",
         "look.start.wheel_invert.about": "滾輪反向捲動。",
         "look.start.wheel_invert.label": "反轉滑鼠滾輪",
+        "look.tab.achievements": "成就",
         "look.tab.controls": "控制",
         "look.tab.display": "顯示",
         "look.tab.frames": "影格",

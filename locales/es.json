@@ -7,6 +7,12 @@
         "es-419"
     ],
     "messages": {
+        "achievements.about": "Los ids y porcentajes que informó el juego, guardados en achievements.txt junto a settings.ini. Solo lectura: el juego no da nombres aquí.",
+        "achievements.hints": "Arriba/Abajo  Izq/Der página  B/Esc cerrar  F10 ocultar",
+        "achievements.none": "Aún no hay progreso guardado. El juego lo informa mientras juegas y aparece aquí.",
+        "achievements.row": "Logro {0}",
+        "achievements.summary": "{0} desbloqueados, {1} en curso",
+        "achievements.unlocked": "Desbloqueado",
         "advisor.nv_heap_fix": "[asesor] Arréglalo una vez desde un PowerShell de administrador: {0}",
         "advisor.nv_heap_warn": "[asesor] La memoria de shaders de NVIDIA está en 512 MiB por defecto (puede causar cierres 0x887A0005 Device Lost).",
         "advisor.ram_below_rated": "[asesor] La RAM funciona a {0} MT/s (su valor es {1} MT/s; XMP/EXPO parece desactivado en la BIOS).",
@@ -175,6 +181,7 @@
         "look.start.vehicle_auto_center.label": "Autocentrar la cámara al conducir",
         "look.start.wheel_invert.about": "La rueda desplaza en el otro sentido.",
         "look.start.wheel_invert.label": "Invertir la rueda del ratón",
+        "look.tab.achievements": "Logros",
         "look.tab.controls": "Controles",
         "look.tab.display": "Pantalla",
         "look.tab.frames": "Fotogramas",

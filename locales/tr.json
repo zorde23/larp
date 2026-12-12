@@ -6,6 +6,12 @@
         "tr-CY"
     ],
     "messages": {
+        "achievements.about": "Oyunun bildirdiği kimlikler ve yüzdeler, settings.ini yanındaki achievements.txt dosyasında tutulur. Salt okunur: oyun burada ad vermez.",
+        "achievements.hints": "Yukarı/Aşağı gez   Sol/Sağ sayfa   B/Esc kapat   F10 gizle",
+        "achievements.none": "Henüz kayıtlı ilerleme yok. Oyun siz oynarken bildirir ve burada görünür.",
+        "achievements.row": "Başarım {0}",
+        "achievements.summary": "{0} açıldı, {1} devam ediyor",
+        "achievements.unlocked": "Açıldı",
         "advisor.nv_heap_fix": "[advisor] Yönetici PowerShell'de bir kez düzeltin: {0}",
         "advisor.nv_heap_warn": "[advisor] NVIDIA gölgelendirici yığını varsayılan 512 MiB (0x887A0005 Device Lost çökmelerine yol açabilir).",
         "advisor.ram_below_rated": "[advisor] Masaüstü RAM {0} MT/s hızında çalışıyor (nominal {1} MT/s — BIOS'ta XMP/EXPO kapalı görünüyor).",
@@ -174,6 +180,7 @@
         "look.start.vehicle_auto_center.label": "Sürerken kamerayı otomatik ortala",
         "look.start.wheel_invert.about": "Tekerlek ters yönde kaydırır.",
         "look.start.wheel_invert.label": "Fare tekerleğini ters çevir",
+        "look.tab.achievements": "Başarımlar",
         "look.tab.controls": "Kontroller",
         "look.tab.display": "Ekran",
         "look.tab.frames": "Kareler",

@@ -5,6 +5,12 @@
         "pl-PL"
     ],
     "messages": {
+        "achievements.about": "Identyfikatory i procenty zgłoszone przez grę, zapisane w achievements.txt obok settings.ini. Tylko do odczytu: gra nie podaje tu nazw.",
+        "achievements.hints": "Góra/Dół wybór   Lewo/Prawo strona   B/Esc zamknij   F10 ukryj",
+        "achievements.none": "Brak zapisanych postępów. Gra zgłasza je podczas rozgrywki i pojawiają się tutaj.",
+        "achievements.row": "Osiągnięcie {0}",
+        "achievements.summary": "Odblokowane: {0}, w toku: {1}",
+        "achievements.unlocked": "Odblokowane",
         "advisor.nv_heap_fix": "[advisor] Napraw jednorazowo w PowerShell uruchomionym jako administrator: {0}",
         "advisor.nv_heap_warn": "[advisor] Sterta shaderów NVIDIA ma domyślne 512 MiB (może powodować awarie 0x887A0005 Device Lost).",
         "advisor.ram_below_rated": "[advisor] Pamięć RAM działa z prędkością {0} MT/s (znamionowa {1} MT/s — XMP/EXPO w BIOS-ie wygląda na wyłączone).",
@@ -173,6 +179,7 @@
         "look.start.vehicle_auto_center.label": "Automatyczne centrowanie kamery w pojeździe",
         "look.start.wheel_invert.about": "Kółko przewija w przeciwną stronę.",
         "look.start.wheel_invert.label": "Odwróć kółko myszy",
+        "look.tab.achievements": "Osiągnięcia",
         "look.tab.controls": "Sterowanie",
         "look.tab.display": "Ekran",
         "look.tab.frames": "Klatki",

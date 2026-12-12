@@ -17,6 +17,9 @@
 //! written), after a `#` comment. It is read once, kept in memory, and
 //! rewritten whole (written beside, then renamed over) only when a
 //! percentage goes up, which is a few times per session.
+//!
+//! The F10 menu lists what is kept, read only ([`recorded`]): the same ids
+//! and percentages, nothing more.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -449,6 +452,55 @@ static STATE: Mutex<State> = Mutex::new(State {
     unsaved: false,
 });
 
+/// Reads the file into `state` the first time it is needed; what went
+/// wrong, to be logged after the lock is released. A file that cannot be
+/// read leaves the run's progress empty and is never written over.
+fn load(state: &mut State, path: &Path) -> Option<String> {
+    if state.kept.is_some() {
+        return None;
+    }
+    let (kept, problem) = match read_file(path) {
+        Ok(kept) => (kept, None),
+        Err(e) => {
+            state.frozen = true;
+            let problem = format!("could not read, progress kept for this run only: {e}");
+            (Progress::new(), Some(problem))
+        }
+    };
+    state.kept = Some(kept);
+    problem
+}
+
+/// The progress kept for this title, for the F10 menu: what this run knows,
+/// read from the file the first time. Empty when there is no data folder.
+pub(crate) fn recorded() -> Progress {
+    let title = crate::runtime::title();
+    if title.storage.as_os_str().is_empty() {
+        return Progress::new();
+    }
+    let path = title.achievements_file();
+    let (kept, problem) = {
+        let mut state = STATE.lock().unwrap_or_else(|e| e.into_inner());
+        let problem = load(&mut state, &path);
+        (state.kept.clone().unwrap_or_default(), problem)
+    };
+    if let Some(problem) = problem {
+        tracing::warn!(path = %path.display(), "achievements: {problem}");
+    }
+    kept
+}
+
+/// How many achievements in `progress` are unlocked (100 %) and how many
+/// are started but not unlocked.
+pub(crate) fn counts(progress: &Progress) -> (usize, usize) {
+    let unlocked = progress.values().filter(|&&p| p == 100).count();
+    let started = progress
+        .values()
+        .filter(|&&p| (1..100).contains(&p))
+        .count();
+    (unlocked, started)
+}
+
 /// An achievements progress update's body ([`is_update`] already checked):
 /// its progress is merged and, when something went up, written.
 pub(crate) fn noted_update(body: &[u8]) {
@@ -469,19 +521,10 @@ pub(crate) fn noted_update(body: &[u8]) {
         return;
     }
     let path = title.achievements_file();
-    let mut problem = None;
-    let (raised, frozen) = {
+    let (raised, frozen, problem) = {
         let mut state = STATE.lock().unwrap_or_else(|e| e.into_inner());
         let state = &mut *state;
-        if state.kept.is_none() {
-            state.kept = Some(read_file(&path).unwrap_or_else(|e| {
-                state.frozen = true;
-                problem = Some(format!(
-                    "could not read, progress kept for this run only: {e}"
-                ));
-                Progress::new()
-            }));
-        }
+        let mut problem = load(state, &path);
         let kept = state.kept.get_or_insert_with(Progress::new);
         let raised = merge(kept, &update);
         if !state.frozen && (state.unsaved || !raised.is_empty()) {
@@ -491,7 +534,7 @@ pub(crate) fn noted_update(body: &[u8]) {
                 problem = Some(format!("could not write, will try again: {e}"));
             }
         }
-        (raised, state.frozen)
+        (raised, state.frozen, problem)
     };
     if let Some(problem) = problem {
         tracing::warn!(path = %path.display(), "achievements: {problem}");
@@ -728,6 +771,55 @@ mod tests {
         assert_eq!(read_file(&path).unwrap(), p(&[(3, 100)]));
         std::fs::write(&path, b"\x00\x01garbage\n").unwrap();
         assert!(read_file(&path).is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn counts_split_unlocked_from_started() {
+        // 100 is unlocked; 1 to 99 started; 0 neither.
+        assert_eq!(
+            counts(&p(&[(1, 100), (2, 99), (3, 1), (4, 0), (5, 100)])),
+            (2, 2)
+        );
+        assert_eq!(counts(&Progress::new()), (0, 0));
+    }
+
+    fn fresh() -> State {
+        State {
+            kept: None,
+            frozen: false,
+            unsaved: false,
+        }
+    }
+
+    #[test]
+    fn load_reads_once_and_freezes_on_a_bad_file() {
+        let dir = temp_dir("load");
+        let path = dir.join(FILE);
+        std::fs::create_dir_all(&dir).unwrap();
+
+        // Missing: empty, still writable.
+        let mut state = fresh();
+        assert_eq!(load(&mut state, &path), None);
+        assert_eq!(state.kept, Some(Progress::new()));
+        assert!(!state.frozen);
+
+        // Readable: its progress; a later change on disk is not read again.
+        std::fs::write(&path, "7\t40\n9\t100\n").unwrap();
+        let mut state = fresh();
+        assert_eq!(load(&mut state, &path), None);
+        assert_eq!(state.kept, Some(p(&[(7, 40), (9, 100)])));
+        std::fs::write(&path, "7\t90\n").unwrap();
+        assert_eq!(load(&mut state, &path), None);
+        assert_eq!(state.kept, Some(p(&[(7, 40), (9, 100)])));
+
+        // Unreadable: empty for the run, frozen, and the reason given.
+        std::fs::write(&path, b"\x00\x01garbage\n").unwrap();
+        let mut state = fresh();
+        let problem = load(&mut state, &path).expect("a reason");
+        assert!(problem.contains("could not read"), "{problem}");
+        assert_eq!(state.kept, Some(Progress::new()));
+        assert!(state.frozen);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

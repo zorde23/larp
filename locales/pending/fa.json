@@ -5,6 +5,12 @@
     "fa-IR"
   ],
   "messages": {
+    "achievements.about": "شناسه‌ها و درصدهایی که بازی گزارش کرده، در achievements.txt کنار settings.ini نگه داشته می‌شوند. فقط خواندنی: بازی اینجا نامی نمی‌دهد.",
+    "achievements.hints": "بالا/پایین: حرکت   چپ/راست: صفحه   B/Esc: بستن   F10: پنهان‌کردن",
+    "achievements.none": "هنوز پیشرفتی ثبت نشده است. بازی هنگام بازی کردن آن را گزارش می‌کند و اینجا نشان داده می‌شود.",
+    "achievements.row": "دستاورد {0}",
+    "achievements.summary": "{0} باز شده، {1} در حال انجام",
+    "achievements.unlocked": "باز شده",
     "advisor.nv_heap_fix": "[راهنما] برای رفع مشکل، یک‌بار در پاورشل با دسترسی مدیر اجرا کنید: {0}",
     "advisor.nv_heap_warn": "[راهنما] حافظهٔ سایه‌زن NVIDIA روی مقدار پیش‌فرض 512 MiB است و ممکن است باعث خطای قطع ارتباط با دستگاه 0x887A0005 شود.",
     "advisor.ram_below_rated": "[راهنما] حافظهٔ RAM رایانه با سرعت {0} MT/s کار می‌کند (سرعت اسمی {1} MT/s است؛ به نظر می‌رسد XMP/EXPO در BIOS خاموش باشد).",
@@ -173,6 +179,7 @@
     "look.start.vehicle_auto_center.label": "بازگشت خودکار دوربین هنگام رانندگی",
     "look.start.wheel_invert.about": "جهت پیمایش چرخ ماوس را برعکس می‌کند.",
     "look.start.wheel_invert.label": "معکوس‌کردن چرخ ماوس",
+    "look.tab.achievements": "دستاوردها",
     "look.tab.controls": "کنترل‌ها",
     "look.tab.display": "نمایش",
     "look.tab.frames": "فریم‌ها",

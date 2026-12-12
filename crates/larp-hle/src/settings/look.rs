@@ -64,6 +64,9 @@ pub(super) enum Item {
     Restart,
     /// Keyboard driving.
     KeyboardDriving,
+    /// An achievement the title reported: its id and percentage
+    /// (`crate::achievements`), shown and never changed.
+    Achievement(u32, u8),
 }
 
 struct Section {
@@ -229,6 +232,9 @@ fn tabs(s: &State) -> Vec<Tab> {
     for (name, items) in UNTESTED_TABS.iter().zip(untested) {
         tabs.push(Tab { name, sections: vec![Section { title: "look.section.untested", items }] });
     }
+    // Shown once the title has reported progress; nothing to change in it.
+    let items = crate::achievements::recorded().into_iter().map(|(id, p)| Item::Achievement(id, p)).collect();
+    tabs.push(Tab { name: "look.tab.achievements", sections: vec![Section { title: "look.tab.achievements", items }] });
     for t in &mut tabs {
         t.sections.retain(|s| !s.items.is_empty());
     }
@@ -297,7 +303,7 @@ fn set_to(s: &mut State, item: Item, to: usize) {
             }
         }
         Item::KeyboardDriving => menu::set_keyboard_driving(s, to != 0),
-        Item::Restart | Item::Export | Item::Import | Item::Recommend => {}
+        Item::Restart | Item::Export | Item::Import | Item::Recommend | Item::Achievement(..) => {}
     }
 }
 
@@ -456,6 +462,7 @@ pub(super) fn act_on(s: &mut State, act: u32) {
                     menu::set_keyboard_driving(s, to != 0);
                 }
             }
+            Some(Item::Achievement(..)) => {}
             Some(&Item::Opt(o)) => match s.opts[o].def.env.filter(|_| s.opts[o].env.is_some()) {
                 Some(var) => s.menu.note = Some(larp_core::i18n::format("menu.note.fixed_by_env", &[&var])),
                 None if act & RESET != 0 => menu::change(s, o, None),
@@ -704,6 +711,17 @@ fn view(s: &mut State) -> View {
                         pending: false,
                     }
                 }
+                Item::Achievement(id, percent) => {
+                    let value = menu::achievement_value(percent);
+                    Line::Row {
+                        label: larp_core::i18n::format("achievements.row", &[&id]),
+                        values: vec![value.clone()],
+                        value,
+                        control: Control::Choice,
+                        dim: false,
+                        pending: false,
+                    }
+                }
                 Item::See => Line::Row {
                     label: t("look.see.label").to_owned(),
                     value: format!("{} %", menu::see(s)),
@@ -838,6 +856,12 @@ fn view(s: &mut State) -> View {
                 notes,
             )
         }
+        Some(&Item::Achievement(id, percent)) => (
+            larp_core::i18n::format("achievements.row", &[&id]),
+            t("achievements.about").to_owned(),
+            vec![(menu::achievement_value(percent), true)],
+            vec![format!("\t{}", menu::achievements_summary(&crate::achievements::recorded()))],
+        ),
         Some(Item::See) => (
             t("look.see.label").to_owned(),
             t("look.see.about").to_owned(),

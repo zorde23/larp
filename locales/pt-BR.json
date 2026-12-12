@@ -5,6 +5,12 @@
         "pt"
     ],
     "messages": {
+        "achievements.about": "Os ids e as porcentagens que o jogo informou, guardados em achievements.txt ao lado de settings.ini. Só leitura: o jogo não dá nomes aqui.",
+        "achievements.hints": "Cima/Baixo   Esq/Dir página   B/Esc fechar   F10 ocultar",
+        "achievements.none": "Nenhum progresso gravado ainda. O jogo o informa enquanto você joga, e ele aparece aqui.",
+        "achievements.row": "Conquista {0}",
+        "achievements.summary": "{0} desbloqueadas, {1} em andamento",
+        "achievements.unlocked": "Desbloqueada",
         "advisor.nv_heap_fix": "[advisor] Corrija uma vez em um PowerShell de Administrador: {0}",
         "advisor.nv_heap_warn": "[advisor] O heap de shaders da NVIDIA está no padrão de 512 MiB (pode causar falhas 0x887A0005 de perda de dispositivo).",
         "advisor.ram_below_rated": "[advisor] A RAM de desktop está operando a {0} MT/s (especificada para {1} MT/s — XMP/EXPO parece estar desativado na BIOS).",
@@ -173,6 +179,7 @@
         "look.start.vehicle_auto_center.label": "Centralizar a câmera ao dirigir",
         "look.start.wheel_invert.about": "A roda rola no sentido contrário.",
         "look.start.wheel_invert.label": "Inverter roda do mouse",
+        "look.tab.achievements": "Conquistas",
         "look.tab.controls": "Controles",
         "look.tab.display": "Tela",
         "look.tab.frames": "Quadros",
